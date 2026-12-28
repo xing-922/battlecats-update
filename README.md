@@ -1,45 +1,29 @@
-# 貓戰活動追蹤
+# 貓咪大戰爭更新統整
 
-網站：https://xing-922.github.io/battlecats-update/
-開發者主頁：https://xing-922.github.io/
+《貓咪大戰爭》日版／台版更新統整：新貓、聯組、敵人、轉蛋與關卡。
 
-《貓咪大戰爭》台版／日版追蹤，分兩部分：
+- **網站**：https://xing-922.github.io/battlecats-update/
+- **開發者主頁**：https://xing-922.github.io/
 
-1. **官方網站抓得到的**：PONOS 官網新關卡頁（解析出關卡內容與出現敵人）、
-   新敵人 icon、官方圖鑑新能力、官網新角禮包圖，加上 App Store 官方版本號。
-   這部分由排程自動抓，存在 `data.json`。
-2. **拆包更新**：拆包得到的新貓、三階、本能／超本能、新能力、新敵人、
-   新關卡、新聯組，存在獨立的 `unpack.json`，`scripts/fetch.py` 不會覆蓋。
-   每項標明「確認」或「推定」；推定尚未確認，不要當成確定資料。
-   目前 JA 16.1 已加拆包區；16.0.4 包缺 InstallPack，無法做完整 diff，
-   數值調整未知（缺 16.0 資料包），頁面上會明寫。
+## 資料怎麼來
 
-官方網站抓不到、拆包也還沒確認的，一律不推導成確定資料。
-官方區的敵人只顯示編號（官方沒有名稱）；拆包區的敵人名稱依標示為推定。
+- **官方網站資料**
+  - PONOS 官網新關卡頁、新敵人與能力圖示、新角禮包圖、App Store 版本號
+  - 由 GitHub Actions 每 5 分鐘自動抓取，存在 `data.json`，不要手改
+- **拆包資料**
+  - 新版 APK 拆包比對：新貓、三階／四階、本能／超本能、數值變更、聯組、敵人、轉蛋與關卡
+  - 存在 `unpack.json`、`cats.json`、`update-extra.json` 等檔案，自動抓取不會覆蓋
+  - 查不到或官方沒寫的資料不推導成確定內容
 
-版本紀錄依地區分 JA／TW、依遊戲版本分區（從 v16.0 開始記），
-每個版本有四區：新關卡（關卡裡有敵人）、新敵人、新能力、禮包圖；
-有拆包資料的版本，版本頁最前面另加「拆包更新」區
-（子區：新貓／三階／本能／超本能／新能力／新敵人／新關卡／新聯組）。
+版本頁依地區（日版／台版）與遊戲版本分開，路徑如 `/jp/161000`、`/tw/160000`。
 
-- `index.html`：網站本體（Master UI），並行讀同目錄的 `data.json` 與
-  `unpack.json` 顯示；`unpack.json` 抓不到不擋主資料
-- `data.json`：抓回來的官方資料，由排程自動更新，不要手改
-- `unpack.json`：拆包資料，手動維護，排程不會覆蓋
-- `scripts/fetch.py`：探 PONOS 官網關卡頁／敵人 icon／圖鑑能力 icon／
-  新角禮包頁、解析關卡內容、抓 App Store 版本號，
-  新發現歸到當時版本累積保存
-- `.github/workflows/update.yml`：GitHub Actions 每 5 分鐘自動跑 fetch 並 commit
+## 這個倉庫放什麼
 
-敵人圖路徑：檔名編號補零三位（`enemy_icon_004.png`，沒補零官網回 403），
-顯示用日版目錄優先（最齊；台版新敵人圖常還沒上，如 793 之後台版目錄
-沒有、日版有），台版路徑放在 `altUrl` 備援。
-
-禮包圖是官網新角禮包頁的圖（`intro_chara` 新角禮包圖）。
+- `index.html`：網站本體，讀同目錄的 JSON 資料顯示
+- `data.json`：官方網站自動抓取的資料
+- `unpack.json`、`cats.json`、`update-extra.json`、`version-*.json`：拆包整理資料
+- `scripts/fetch.py`：官方資料抓取程式
+- `.github/workflows/update.yml`：每 5 分鐘自動抓取並更新
+- `AUTOMATION.md`：自動化流程說明
 
 非官方網站，與 PONOS 無關。
-
-2026-12-21 改版：JA v16.1 版本頁參考 JDB 更新頁分類排版（只參考分類，數據自己抓）：
-貓（新貓/新三階/新四階/新超本能/新本能/數值變更，含拆包數值與圖片，圖內嵌 cats.json）、
-新聯組、新敵人、新轉蛋（官網 banner）、新關卡（依 ND/SR/S/A/R/C/CA/CR 分組）、新能力、禮包圖。
-數據檔 cats.json / update-extra.json 手動維護，fetch.py 不覆蓋。數值變更因缺 16.0 資料包標未知。
